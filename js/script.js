@@ -19,7 +19,7 @@
     var progress    = 0;
     var finished    = false;
     var startTime   = Date.now();
-    var MIN_DURATION = 1800; 
+    var MIN_DURATION = 1800;
 
     function updateStatus(value) {
         for (var i = 0; i < statuses.length; i++) {
@@ -34,14 +34,19 @@
     function tick() {
         if (finished) return;
 
-        progress += Math.random() * 3 + 2; 
+        progress += Math.random() * 3 + 2;
         if (progress > 95) progress = 95;
 
         var rounded = Math.floor(progress);
-        
-        fill.style.height = rounded + '%'; 
+
+        if (window.innerWidth <= 768) {
+            fill.style.width = rounded + '%';
+        } else {
+            fill.style.height = rounded + '%';
+        }
+
         percentEl.textContent = rounded;
-        
+
         var topPos = rounded > 85 ? 85 : rounded;
         counterEl.style.top = topPos + '%';
 
@@ -57,10 +62,11 @@
         finished = true;
 
         fill.style.height = '100%';
+        fill.style.width = '100%';
         percentEl.textContent = '100';
-        
-        counterEl.style.top = '85%'; 
-        
+
+        counterEl.style.top = '85%';
+
         statusEl.textContent = 'COMPLETE';
 
         setTimeout(function () {
